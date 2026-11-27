@@ -6,6 +6,7 @@ import sys
 import os
 import math
 from matplotlib.ticker import StrMethodFormatter
+import matplotlib.colors as mcolors
 
 # Figure font parameters
 plt.rcParams.update({
@@ -112,14 +113,15 @@ def load_gto_energy(basis, atoms):
     return data, old_data
 
 def plot_diatomic(mols, bases):
-    markers = ["s", "x", "o"]
-    cs = ["k", "r", "c", "m", "b"]
+    markers = ["-", "--", "-.-"]
+    cs = ["cornflowerblue", "crimson", "pink", "navy", "darkviolet"]
+    #cs = ["orange", "firebrick", "gold", "red", "hotpink"]
     # figure parameters
     fig=plt.figure()
-    fig.set_figheight(10)
-    fig.set_figwidth(13.5)
+    fig.set_figheight(8)
+    fig.set_figwidth(11.5)
     figsize=(6,6)
-    fontsize=23
+    fontsize=15
     basis = "cc-pVTZ"
     for mol in mols:
         mvals = mols[mol]["M"]
@@ -139,16 +141,17 @@ def plot_diatomic(mols, bases):
                     if energy is None:
                         print(f"not converged for r={r} and M={m}")
                     e.append(energy)
-                #opacity = 1 - ib * 0.3
                 if lm == "cmplx":
                     marker = markers[0]
-                    label = f"$^{m[0]+'\\'+m[1].upper()+m[2:]}$ {basis}"
+                    label = f"$^{m[0]+'\\'+m[1].upper()+m[2:]}$"
                 else:
                     marker = markers[1]
                     label = None
-                plt.plot([float(r) for r in rvals], e, marker, linewidth = 0.0, fillstyle = "none", color = cs[im], label = label)#, alpha = opacity)
-                plt.legend()
-        plt.savefig(f"{mol}.pdf")
+                plt.plot([float(r) for r in rvals], e, f"{marker}", color=cs[im], linewidth=0.8, fillstyle = "none", label = label)#, alpha = opacity)
+                plt.legend(fontsize=fontsize, ncol=2)
+        plt.xticks(fontsize=fontsize)
+        plt.yticks(fontsize=fontsize)
+        plt.savefig(f"../paper/figures/{mol}.pdf")
         plt.close()
 
 def n_states(at):
@@ -614,7 +617,7 @@ mapp={
 colors = ['b','tab:orange','g','r','c','tab:pink','y','k','tab:brown']
 violin_colors = ['crimson', 'pink', 'purple', 'cornflowerblue', 'turquoise', 'navy', 'palegreen', 'forestgreen', 'gold', 'darkorange', 'brown', 'rosybrown', 'slategray', 'blue', 'magenta', 'palegoldenrod', 'darkslategray', 'yellowgreen']
 
-mols = {"CuC": {"atoms": ["Cu", "C"], "M": ["2pi", "2delta", "4sigma", "4pi", "4delta"], "rvals": ["{:.2f}".format(r) for r in np.arange(0.80, 2.81, 0.05)]}, "VF": {"atoms": ["V", "F"], "M": ["5pi", "5delta", "5sigma", "5phi", "5gamma"], "rvals": ["{:.2f}".format(r) for r in np.arange(1.2, 3.01, 0.05)]}}
+mols = {"CuC": {"atoms": ["Cu", "C"], "M": ["2pi", "2delta", "4sigma", "4pi", "4delta"], "rvals": ["{:.2f}".format(r) for r in np.arange(0.80, 2.81, 0.05)]}, "VF": {"atoms": ["V", "F"], "M": ["5pi", "5delta", "5sigma", "3pi", "3delta"], "rvals": ["{:.2f}".format(r) for r in np.arange(1.35, 2.91, 0.05)]}}
 bs = ["cc-pVDZ", "cc-pVTZ", "cc-pVQZ"]
 plot_diatomic(mols, bs)
 
